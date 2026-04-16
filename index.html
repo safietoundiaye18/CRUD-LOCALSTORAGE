@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-white h-fit">
+
+    <!-- LE HEADER -->
+
+    <header class="text-center bg-slate-950 text-white">
+        <h1 class="p-4 font-bold mb-8">Système CRUD avec LocalStorage</h1>
+    </header>
+
+    <main>
+
+        <!-- BOUTTON AJOUTER ET BARRE DE RECHERCHE  -->
+
+        <div class="flex  gap-8  max-sm:mx-[10px] justify-between mx-[190px] ">
+
+            <button id="btnajouter" class="bg-slate-950 p-1 px-2 rounded-[8px] text-white cursor-pointer"> <i
+                    class=" mr-2 w-fit fa-solid fa-plus fa-sm " style="color: rgb(255, 255, 255); ;"></i>Ajouter
+            </button>
+
+
+            <div>
+                <input class="border border-slate-950 bg-white p-1 rounded-[8px]" type="text" placeholder="Rechercher "
+                    id="cherche">
+                <button id="btn" class="bg-slate-950 p-1 px-2 mt-2 rounded-[8px] text-white cursor-pointer">Rechercher</button>
+            </div>
+        </div>
+
+        <!-- TABLEAU -->
+        <div class="overflow-x-auto w-full">
+            <table class="w-[70%] max-sm:w-[40%] border border-collapse m-auto mt-8 text-slate-950 ">
+                <thead class="">
+                    <tr>
+                        <th class="border border-slate-500">ID</th>
+                        <th class="border border-slate-500">Prénom</th>
+                        <th class="border border-slate-500">Nom</th>
+                        <th class="border border-slate-500">Age</th>
+                        <th class="border border-slate-500">Moyenne</th>
+                        <th class="border border-slate-500">Acttion</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                    <tr>
+                        <td class="text-center border border-slate-500 " colspan="6">Aucune donnné disponible dans le
+                            tableau</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        </div>
+    </main>
+
+    <!-- PAGINATION -->
+    <footer>
+        <div class=" flex max-sm:flex-wrap min-md:flex-wrap items-center max-sm:gap-[50px]  gap-[360px] justify-center  mb-12">
+            <!-- METTRE EN EVIDENCE -->
+            <div class="text-slate-950  mt-4 ">
+                <p class="mb-1">Personne la plus âgée : <span id="plusAge"></span></p>
+                <p class="mb-1">Meilleure Moyenne : <span id="meilleurMoyenne"></span></p>
+                <p>Faible Moyenne : <span id="faibleMoyenne"></span></p>
+            </div>
+
+            <div id="pagination" class="bg-slate-950 w-fit p-2 rounded-[8px]">
+                <div class="bg-slate-950 w-fit">
+                    <button id="btnPrecedant"
+                        class="border-r border-slate-500  text-slate-200 rounded px-2 cursor-pointer">Précedant</button>
+                    <button
+                        class=" border-r border-slate-500  text-slate-200 rounded px-2">1</button>
+                    <button class="border-r border-slate-500  text-slate-200 rounded px-2">2</button>
+                    <button class="border-r border-slate-500  text-slate-200 rounded px-2">3</button>
+                    <button class="border-r border-slate-500  text-slate-200 rounded px-2">4</button>
+                    <button class="border-r border-slate-500  text-slate-200 rounded px-2">5</button>
+                    <button id="btnSuivant"
+                        class="border-r border-slate-500  text-slate-200 rounded px-2 cursor-pointer">Suivant</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL AJOUTER UTILISER AUSSI POUR MODIFIER -->
+    <div id="fondpopup"
+        class="opacity-0  hidden fixed top-0 left-0 w-full h-full bg-[rgba(0,0,0,0.6)] flex  justify-center items-center">
+        <div id="popupform"
+            class="opacity-0 hidden bg-white rounded-[5px] shadow-[rgba(0,0,0,0.3)] p-8 text-slate-200 select-none">
+            <div class="border-b-[2px] border-slate-950 flex gap-14  justify-between items-center p- mb-1">
+                <h2 id="remplirform" class="text-slate-950">Remplissez le formulaire</h2>
+                <button id="closebtn"
+                    class=" px-2  font-[500] pb-1 mb-1 bg-slate-950  rounded cursor-pointer">&times;</button>
+            </div>
+           
+
+            
+                <form onsubmit="envoyerfom(event)" action="#" id="formulaire">
+                    <div id="form" class="flex gap-6 items-center justify-center w-full">
+
+
+                        <div class="p-6">
+                            <div>
+                                <div>
+                                    <div class="mb-1 text-slate-950"><label for="prenom">Prénom</label></div>
+                                    <input
+                                        class="rounded border pr-30 bg-white text-slate-950 border-slate-800 p-1 mb-4  "
+                                        type="text" id="prenom" required>
+                                </div>
+
+                                <div>
+                                    <div class="mb-1 text-slate-950"><label for="nom">Nom</label></div>
+                                    <input
+                                        class="rounded border pr-30 bg-white text-slate-950 border-slate-800 p-1 mb-4  "
+                                        type="text" id="nom" required>
+                                </div>
+
+                                <div>
+                                    <div class="mb-1 text-slate-950"><label for="age">Age</label></div>
+                                    <input
+                                        class="rounded border pr-30 bg-white text-slate-950 border-slate-800 p-1  mb-4 "
+                                        type="number" id="age" required>
+                                </div>
+
+                                <div>
+                                    <div class="mb-1 text-slate-950"><label for="age">Moyenne</label></div>
+                                    <input class="rounded  p-1 border pr-30 bg-white text-slate-950 border-slate-800 rounded   "
+                                        type="number" id="moyenne" required>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" id="infoEntrees"
+                        class="hover:bg-slate-200 hover:text-slate-900 bg-slate-950  rounded cursor-pointer p-1 ms-6 px-2 mt-4">Envoyer</button>
+                </form>
+            
+
+        </div>
+    </div>
+
+    <!-- MODAL VOIR LES DETAILS -->
+
+    <div id="fonddetails"
+        class="hidden fixed top-0 left-0 w-full h-full bg-[rgba(0,0,0,0.6)] flex justify-center items-center">
+        <div id="popupdetails" class="hidden border border-slate-500 bg-white rounded-[5px] p-6 text-slate-200">
+            <header class="border-b-[2px] border-slate-800 flex gap-4 justify-between items-center mb-4">
+                <h2 class="text-[1rem] text-slate-950">Détails</h2>
+                <button id="closebtndetails"
+                    class="bg-slate-950 rounded cursor-pointer px-2  pb-1  mb-1">&times;</button>
+            </header>
+            <div>
+                <p class="text-[1rem] text-slate-950">Prénom : <span id="detailPrenom"></span></p>
+                <p class="text-[1rem] text-slate-950">Nom : <span id="detailNom"></span></p>
+                <p class="text-[1rem] text-slate-950">Age : <span id="detailAge"></span></p>
+                <p class="text-[1rem] text-slate-950">Moyenne : <span id="detailMoyenne"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
